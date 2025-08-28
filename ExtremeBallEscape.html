@@ -9,73 +9,139 @@
             box-sizing: border-box;
         }
 
-        body {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
-        }
+                body {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        align-items: center;
+                        min-height: 100vh;
+                        margin: 0;
+                    padding: 140px 20px 40px; /* leave space for fixed header */
+                        background: #0f0f0f;
+                        background-image:
+                            radial-gradient(circle at 25% 25%, rgba(255,196,0,0.08), transparent 60%),
+                            radial-gradient(circle at 75% 75%, rgba(255,196,0,0.05), transparent 60%),
+                            repeating-linear-gradient(135deg, #111 0 10px, #141414 10px 20px);
+                        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                        color: #e5e5e5;
+                }
+                /* Top Header Bar */
+                #topBar {
+                    position: fixed;
+                    top: 0; left: 0; right: 0;
+                    height: 110px;
+                    background: #000;
+                    display: flex;
+                    align-items: center;
+                    gap: 40px;
+                    padding: 18px 40px 18px 30px;
+                    box-shadow: 0 8px 18px -6px rgba(0,0,0,0.9), 0 0 0 1px #111;
+                    z-index: 2000;
+                    justify-content: flex-start;
+                }
+                #topBar .sponsor {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                    min-width: 180px;
+                }
+                #topBar .sponsor small {
+                    font-size: 12px;
+                    font-weight: 600;
+                    letter-spacing: 1.3px;
+                    text-transform: uppercase;
+                    color: #ffc400;
+                }
+                #topBar .sponsor img {
+                    height: 48px;
+                    width: auto;
+                    display: block;
+                    filter: drop-shadow(0 3px 8px rgba(0,0,0,0.85));
+                }
+                #gameTitle {
+                    margin: 0;
+                    font-size: clamp(30px, 6.2vw, 54px);
+                    font-weight: 800;
+                    letter-spacing: 0.5px;
+                    background: linear-gradient(90deg, #ffc400 0%, #ffdb55 50%, #ffc400 100%);
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                    text-shadow: 0 4px 14px rgba(0,0,0,0.85), 0 0 22px rgba(255,196,0,0.35);
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    text-align: center;
+                    white-space: nowrap;
+                }
+                @media (max-width: 860px) {
+                    #topBar { height: 130px; flex-direction: column; align-items: center; gap: 6px; padding: 16px 22px 20px; }
+                    #gameTitle { position: static; transform: none; white-space: normal; }
+                    body { padding-top: 170px; }
+                }
+                @media (max-width: 560px) {
+                    #gameTitle { text-align: center; letter-spacing: 0.25px; }
+                    #topBar .sponsor img { height: 40px; }
+                }
 
         #startButton {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            border: none;
-            padding: 15px 30px;
+            background: #ffc400;
+            background: linear-gradient(180deg, #ffd640 0%, #ffbe00 60%, #e3a600 100%);
+            color: #121212;
+            border: 2px solid #ffde55;
+            padding: 14px 34px;
             font-size: 18px;
-            font-weight: bold;
-            border-radius: 25px;
+            font-weight: 700;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
-            margin-bottom: 20px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 0 0 rgba(255,196,0,0.4);
+            margin-bottom: 24px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         #startButton:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7), 0 0 12px 2px rgba(255,196,0,0.5);
         }
 
         #startButton:active {
             transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.6), 0 0 4px 1px rgba(255,196,0,0.4) inset;
         }
 
         canvas {
-            border: 3px solid #fff;
-            border-radius: 15px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
+            border: 2px solid #ffc400;
+            border-radius: 14px;
+            box-shadow: 0 0 0 1px #000, 0 6px 24px rgba(0,0,0,0.8), 0 0 24px -6px rgba(255,196,0,0.25);
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(6px) saturate(140%);
         }
 
         #instructions {
             margin-top: 30px;
             text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 25px;
-            max-width: 800px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(145deg, rgba(30,30,30,0.9), rgba(12,12,12,0.85));
+            backdrop-filter: blur(12px) saturate(130%);
+            border-radius: 18px;
+            padding: 26px 30px 30px;
+            max-width: 860px;
+            box-shadow: 0 10px 40px -8px rgba(0,0,0,0.8), 0 0 0 1px #1f1f1f, 0 0 0 2px rgba(255,196,0,0.08);
+            border: 1px solid #2a2a2a;
         }
 
         #instructions h3 {
-            color: #fff;
-            margin-bottom: 20px;
-            font-size: 24px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #ffc400;
+            margin-bottom: 18px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.7);
         }
 
         #instructions ul {
-            color: #fff;
+            color: #e8e8e8;
             text-align: left;
             list-style: none;
             padding: 0;
@@ -87,7 +153,7 @@
         }
 
         #instructions li strong {
-            color: #ffeb3b;
+            color: #ffc400;
         }
 
         #instructions ul ul {
@@ -108,27 +174,28 @@
             transform: translateY(-50%);
             width: 60px;
             height: 60px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
+            border-radius: 14px;
+            border: 2px solid #ffc400;
+            background: #121212;
+            color: #ffc400;
             font-size: 24px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.8), 0 0 0 1px #000, 0 0 14px -2px rgba(255,196,0,0.5);
             z-index: 1000;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
 
         .mobile-control:hover {
-            transform: translateY(-50%) scale(1.05);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            transform: translateY(-50%) scale(1.07);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.9), 0 0 18px -4px rgba(255,196,0,0.55);
         }
 
         .mobile-control:active {
-            transform: translateY(-50%) scale(0.95);
+            transform: translateY(-50%) scale(0.92);
+            background: #181818;
         }
 
         #leftButton {
@@ -175,12 +242,21 @@
                 right: 10px;
             }
         }
+        /* Removed old sponsor badge styles (integrated into header) */
     </style>
 </head>
 <body>
-    <h1 style="color: #fff; text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); font-size: 48px; margin-bottom: 10px; text-align: center;">Ball Escape</h1>
-    <button id="startButton">Go</button>
+    <header id="topBar">
+        <div class="sponsor">
+            <small>Sponsored By</small>
+            <a href="https://strobelmfg.com" target="_blank" rel="noopener" aria-label="Visit Strobel Manufacturing website">
+                <img src="https://strobelmfg.com/wp-content/uploads/2024/04/Strobel-No-Manufacturing-White-Transparent-1536x325.png" alt="Strobel Manufacturing" />
+            </a>
+        </div>
+        <h1 id="gameTitle">Extreme Ball Escape</h1>
+    </header>
     <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <button id="startButton" style="margin-top:20px;">Go</button>
 
     <!-- Mobile Control Buttons -->
     <button id="leftButton" class="mobile-control">←</button>
@@ -204,7 +280,22 @@
             <li><strong>Score:</strong> Your final score is the total number of balls created</li>
         </ul>
     </div>
+    <footer id="statsBar" style="position:fixed;bottom:0;left:0;right:0;background:#000;color:#ffc400;font:14px 'Segoe UI',sans-serif;display:flex;justify-content:center;gap:40px;align-items:center;height:42px;box-shadow:0 -2px 8px rgba(0,0,0,0.8);z-index:1500;letter-spacing:.5px;">
+        <span id="totalGamesStat">Games Played: --</span>
+        <span id="highScoreStat">High Score: --</span>
+    </footer>
     <script>
+    async function fetchStats() {
+            try {
+        const res = await fetch('stats.php', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                document.getElementById('totalGamesStat').textContent = 'Games Played: ' + data.totalGames;
+                document.getElementById('highScoreStat').textContent = 'High Score: ' + data.highScore;
+            } catch (e) {
+                // silent fail
+            }
+        }
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
         const centerX = canvas.width / 2;
@@ -330,9 +421,9 @@
             ctx.save();
             ctx.translate(centerX, centerY);
             ctx.rotate(rotation);
-            ctx.strokeStyle = '#4fc3f7';
+            ctx.strokeStyle = '#ffc400';
             ctx.lineWidth = 6;
-            ctx.shadowColor = '#4fc3f7';
+            ctx.shadowColor = '#ffc400';
             ctx.shadowBlur = 10;
             // Draw left arc
             ctx.beginPath();
@@ -344,7 +435,7 @@
             ctx.stroke();
             // Draw small markers at gap edges to make change obvious
             ctx.shadowBlur = 0;
-            ctx.fillStyle = '#ffeb3b';
+            ctx.fillStyle = '#ffcf33';
             const leftEdgeAngle = Math.PI - openingAngle / 2;
             const rightEdgeAngle = Math.PI + openingAngle / 2;
             const markerR = circleRadius;
@@ -398,22 +489,22 @@
         function gameLoop() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             // Draw score in top right
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.fillRect(canvas.width - 200, 5, 195, 35);
-            ctx.fillStyle = '#333';
+            ctx.fillStyle = '#ffc400';
             ctx.font = 'bold 16px "Segoe UI", sans-serif';
             ctx.textAlign = 'right';
             ctx.fillText('Balls Created: ' + score, canvas.width - 10, 30);
             // Draw timer in top left
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.fillRect(5, 5, 120, 35);
-            ctx.fillStyle = '#333';
+            ctx.fillStyle = '#ffc400';
             ctx.textAlign = 'left';
             ctx.fillText('Time: ' + timeLeft, 10, 30);
             // Draw opening angle in top center
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.fillRect(centerX - 100, 5, 200, 35);
-            ctx.fillStyle = '#333';
+            ctx.fillStyle = '#ffc400';
             ctx.textAlign = 'center';
             ctx.fillText('Opening: ' + Math.round(openingAngle * 180 / Math.PI) + '°', centerX, 30);
             if (gameStarted) {
@@ -437,17 +528,17 @@
                 ctx.font = 'bold 36px "Segoe UI", sans-serif';
                 if (timeLeft === 0) {
                     // Game over background
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
                     ctx.fillRect(centerX - 150, centerY - 60, 300, 120);
-                    ctx.fillStyle = '#ff6b6b';
+                    ctx.fillStyle = '#ffc400';
                     ctx.fillText('Game Over!', centerX, centerY - 20);
                     ctx.font = 'bold 24px "Segoe UI", sans-serif';
-                    ctx.fillStyle = '#fff';
+                    ctx.fillStyle = '#e8e8e8';
                     ctx.fillText('Total Balls Created: ' + score, centerX, centerY + 20);
                 } else {
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                    ctx.fillStyle = 'rgba(0,0,0,0.75)';
                     ctx.fillRect(centerX - 120, centerY - 20, 240, 40);
-                    ctx.fillStyle = '#333';
+                    ctx.fillStyle = '#ffc400';
                     ctx.fillText('Press Go to Start', centerX, centerY);
                 }
             }
@@ -534,6 +625,11 @@
                     gameStarted = false;
                     clearInterval(timerInterval);
                     startBtn.textContent = 'Restart';
+                    // post result
+                    try {
+                        fetch('stats.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score }) })
+                            .then(() => fetchStats());
+                    } catch (e) {}
                 }
             }, 1000);
         }
@@ -544,7 +640,8 @@
             }
         });
 
-        gameLoop();
+    fetchStats();
+    gameLoop();
     </script>
 </body>
 </html>
